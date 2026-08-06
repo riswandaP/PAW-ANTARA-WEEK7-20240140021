@@ -62,6 +62,12 @@ const authController = {
       return sendError(res, 409, "Email sudah terdaftar");
     }
 
+    // User.create() sudah handle hashing password
+    const newUser = User.create({ name, email, password });
+
+    return sendSuccess(res, 201, "Registrasi berhasil", {
+      user: User.toSafeObject(newUser),
+    });
   },
 };
 
