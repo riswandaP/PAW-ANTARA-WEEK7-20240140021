@@ -126,3 +126,18 @@ Sudah disiapkan contoh kode-nya (tinggal uncomment):
 - **bcryptjs** — hash & compare password
 - **nodemon** — auto-reload dev
 - **cors**, **morgan** — CORS & request logging
+
+
+Screenshoot Skenario Sukses
+<img width="1919" height="1076" alt="Screenshot 2026-08-06 201648" src="https://github.com/user-attachments/assets/8d9e9ba0-1efe-42ca-9ae1-3206dca6e9e8" />
+
+Screenshoot Skenario Duplikat
+<img width="1919" height="1079" alt="Screenshot 2026-08-06 201658" src="https://github.com/user-attachments/assets/a3a3b570-6375-4994-8758-fe21a4df67eb" />
+
+Screenshoot Skenario Field Kosong
+<img width="1919" height="1079" alt="Screenshot 2026-08-06 202124" src="https://github.com/user-attachments/assets/ff74ceb7-25ad-45aa-a471-a94b922c31b8" />
+
+Screenshoot Skenario bukti register benar-benar tersimpan di database
+<img width="1919" height="1079" alt="Screenshot 2026-08-06 202307" src="https://github.com/user-attachments/assets/da5dfaa5-f2fa-416c-ba8b-5aaae370d72b" />
+
+
