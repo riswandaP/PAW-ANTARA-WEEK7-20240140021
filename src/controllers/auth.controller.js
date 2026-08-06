@@ -56,18 +56,6 @@ const authController = {
       return sendError(res, 400, "Nama, email, dan password wajib diisi");
     }
 
-    // Cek apakah email sudah terdaftar
-    const existingUser = User.findByEmail(email);
-    if (existingUser) {
-      return sendError(res, 409, "Email sudah terdaftar");
-    }
-
-    // User.create() sudah handle hashing password
-    const newUser = User.create({ name, email, password });
-
-    return sendSuccess(res, 201, "Registrasi berhasil", {
-      user: User.toSafeObject(newUser),
-    });
   },
 };
 
