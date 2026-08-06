@@ -43,17 +43,32 @@ const authController = {
   },
 
   /**
-   * TODO: Register
-   * Handle `POST /api/auth/register` nanti. Contoh implementasi:
+   * Handle `POST /api/auth/register`.
    *
-   * register(req, res) {
-   *   const { name, email, password } = req.body;
-   *   *  // Validasi input, cek email sudah ada atau belum, hash password,
-   *   *  // simpan ke database, balikin data user (tanpa password).
-   * }
-   *
-   * Jangan lupa daftarkan route-nya di `routes/auth.routes.js`.
+   * @param {import('express').Request} req
+   * @param {import('express').Response} res
    */
+  register(req, res) {
+    const { name, email, password } = req.body;
+
+    // Validasi dasar (manual, tanpa library validasi eksternal)
+    if (!name || !email || !password) {
+      return sendError(res, 400, "Nama, email, dan password wajib diisi");
+    }
+
+    // Cek apakah email sudah terdaftar
+    const existingUser = User.findByEmail(email);
+    if (existingUser) {
+      return sendError(res, 409, "Email sudah terdaftar");
+    }
+
+    // User.create() sudah handle hashing password
+    const newUser = User.create({ name, email, password });
+
+    return sendSuccess(res, 201, "Registrasi berhasil", {
+      user: User.toSafeObject(newUser),
+    });
+  },
 };
 
 module.exports = authController;
